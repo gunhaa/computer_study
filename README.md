@@ -245,7 +245,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 
 > 원본 문서(`history · overview · tradeoffs · pitfalls · failure-modes`)와 실습(`labs`)은 https://gunhaa.github.io/knowledge/ 를 참조하며, 이곳에는 문서를 정리한 digest만 수집
 
-- [ComputerScience Lock]
+- [Computer Science Lock](CS/Digest/Lock.md)
 - [Java]
 - [Java Lock]
 - [MySQL]

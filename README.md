@@ -16,7 +16,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 - 읽어서 아는 것 같은 상태와 실제로 설명할 수 있는 상태를 구분하지 못했다
   - 책을 읽은 후, 간단하게만 정리하고 재미있다고 만족했다
   - 이를 판단할 수 있는 객관적인 성과지표가 없었다
-- 모든 것을 다 알려고 지식의 확장에만 집중했다
+- 지식의 확장에만 너무 집중했다
   - 단편적인 지식 파편만 쌓여, 오히려 정확한 설명에 방해만 됐다
   - 체계적인 구조화가 없어, 필요할 때 인출도 잘 안 된다
   - 지식을 체계적으로 복습하지 않으니, 학습 후 2~3개월이 지나면 핵심 맥락과 디테일이 흐려진다
@@ -27,7 +27,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 - 읽어서 아는 것 같은 상태와 진짜 설명 가능한 아는 상태를 구분한다
 - 새로운 주제를 공부하는 것을 멈추고, 공부했던 것들을 주기적으로 복습한 상태로 만든다
   - 넓게만 공부하다 보니 지식이 하나로 합쳐지지 못한다
-  - 중요한 것은 하나를 알더라도 정확히 아는 것이다
+  - 하나를 알더라도 정확히 알아햔다
   - (정리) 핵심 개념은 `history / overview / trade-off / pitfalls / failure-modes / distilled`로 나누어 정리한다
     - 외부 저장소(`history / overview / trade-off / pitfalls / failure-modes`): https://gunhaa.github.io/knowledge/
     - 현재 저장소(`distilled`): [Knowledge-Distilled](#knowledge-distilled)
@@ -254,6 +254,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 - [Redis Lock]
 - [Ledger]
 - [Kafka]
+- [실무 Lock/아키텍쳐 구성 필수 고려사항(Best Practice)]
 
 ---
 

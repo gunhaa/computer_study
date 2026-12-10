@@ -29,7 +29,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
   - (정리) 핵심 개념은 `history / overview / trade-off / pitfalls / failure-modes / distilled`로 나누어 정리한다
     - 외부 저장소(`history / overview / trade-off / pitfalls / failure-modes`): https://gunhaa.github.io/knowledge/
     - 현재 저장소(`distilled`): [Knowledge-Distilled](#knowledge-distilled)
-  - (평가) 러버덕 디버깅을 통해 개념을 10초 이내에 두괄식 3줄로 요약하고, distilled의 내용을 설명 가능해야 한다
+  - (평가) 러버덕 디버깅을 통해 distilled의 3줄 요약을 30초 내에 떠올려 말하고, 요약에 담긴 핵심 내용도 부연 설명할 수 있어야한다
 
 ## INDEX
 

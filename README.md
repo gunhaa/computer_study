@@ -247,7 +247,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 - [Java]
 - [Java Lock](CS/Distilled/JavaLock.md)
 - [MySQL]
-- [MySQL Lock]
+- [MySQL Lock](CS/Distilled/MySQLLock.md)
 - [Redis]
 - [Redis Lock]
 - [Ledger]

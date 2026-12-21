@@ -1,5 +1,7 @@
 # MySQL Lock
 
+> MySQL RR의 읽기 동시성과 정합성 트레이드오프(read를 위한 스냅샷 읽기[ReadView] vs write를 위한 잠금 읽기+쓰기[next-key lock])
+
 ## 3줄 요약
 
 - MySQL의 기본적인 격리수준은 repeatable read이며, reapeatable read를 위해 첫 읽기 시점에 read snapshot을 생성해 일관성 가능한 읽기를 한다(MVCC)

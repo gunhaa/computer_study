@@ -1,5 +1,7 @@
 # Java Lock
 
+> JVM 모니터 락의 단순성 vs aqs기반 jdk concurrent 패키지의 확장성 트레이드 오프(커스터마이징 가능성)
+
 ## 3줄 요약
 
 - java lock은 크게 JVM이 관리하는 객체 자체의 monitor lock, jdk의 concurrent 패키지(Reentrant lock 등)로 구성된다

@@ -1,5 +1,7 @@
 # Computer Science Lock
 
+> 임계 영역을 만들기 위한 시스템 구조의 트레이드 오프(단일 system, 다중 system)
+
 ## 3줄 요약
 
 - 모든 Lock의 바닥에는 원자 연산이며, 락을 덜 쓰는 방향으로 진화해 왔다

@@ -19,6 +19,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
   - 체계적인 구조화가 없어, 필요할 때 인출이 잘 안 된다
   - 지식을 체계적으로 복습하지 않으니, 학습 후 2~3개월이 지나면 핵심 맥락과 디테일이 흐려진다
 - 재미있는 지식과 암기가 필요한 지식을 구분해야 한다
+- 실무에서 AI를 활용하다 보니, 직접 코드를 치고 고민하는 감각이 떨어지고 있다
 
 ### 개선 방향
 
@@ -28,6 +29,8 @@ Markdown으로 학습 내용을 정리하고 있습니다.
     - 외부 저장소(`history / overview / trade-off / pitfalls / failure-modes`): https://gunhaa.github.io/knowledge/
     - 현재 저장소(`distilled`): [Knowledge-Distilled](#knowledge-distilled)
   - (평가) distilled를 구두로 요약 가능하거나 A4 용지 한장 작성으로 요약이 가능해야한다
+- AI 사용으로 생기는 간극을 극복하기 위해, 직접 코딩하는 프로젝트를 항상 1개 이상 유지한다
+  - 해당 프로젝트에 한해서는 AI를 사용하지 않고, 하루 최소 1시간 이상 직접 문제를 고민하고 해결한다
 
 ## INDEX
 
@@ -633,6 +636,12 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 ### MIT 6.824: Distributed Systems
 
 > https://www.youtube.com/@6.824
+
+- [학습 목적/Lab 진행 목적](CS/DistributedSystems/Purpose.md)
+
+#### Lab 1. MapReduce
+
+> 실습 github: https://github.com/gunhaa/distributed_systems
 
 - [MapReduce](CS/DistributedSystems/MapReduce.md)
 

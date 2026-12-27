@@ -7,5 +7,8 @@
 
 ## 할일
 
-- Go의 동시성 모델 정리
-- 구현해야할 각 함수의 명세 정리
+- `coordinator.go의 Done()`
+- `coordinator.go의 MakeCoordinator()`
+- `worker.go의 Worker()`
+- 순회는 iterator 패턴으로 파일을 cursor로 이동한다
+- 

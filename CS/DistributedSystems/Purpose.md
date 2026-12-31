@@ -1,4 +1,4 @@
-# Distributed Systems 학습 목적 / Lab 진행 목적
+# Distributed Systems 학습 목적
 
 ## 학습 목적
 

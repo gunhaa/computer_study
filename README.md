@@ -634,14 +634,15 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 
 > https://www.youtube.com/@6.824
 
-- [학습 목적/Lab 진행 목적](CS/DistributedSystems/Purpose.md)
+- [학습 목적](CS/DistributedSystems/Purpose.md)
 - [MapReduce](CS/DistributedSystems/MapReduce.md)
 
 #### Lab 1. MapReduce
 
 > 실습 github: https://github.com/gunhaa/distributed_systems
 
-- [MapReduce 분석/해야할일](CS/DistributedSystems/MapReduceAnalysis.md)
+- [lab 분석](CS/DistributedSystems/MapReduceAnalysis.md)
+- [lab 구현 계획](CS/DistributedSystems/MapReducePlan.md)
 
 ---
 

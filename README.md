@@ -634,13 +634,21 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 
 > https://www.youtube.com/@6.824
 
+> 어플리케이션의 인프라에 대한 강의(storage*, communicate, computation)<br>
+> storage 위주로 진행된다(가장 직관적인 추상화이기 때문이며, 고성능 분산 스토리지 구현을 다룬다)<br>
+> communication은 consumer로써 진행된다<br>
+> computation을 위해 분산 저장/연산을 하는 추상화된 인터페이스를 만들어내는 것이 목적이다<br>
+> 최종 목적은 분산된 특성을 숨긴 인터페이스를 통해 어플리케이션이 사용 가능한 추상화를 구축하는 것이다(lab들이 최종적으로 원하는 것)
+
+
 - [학습 목적](CS/DistributedSystems/Purpose.md)
-- [MapReduce](CS/DistributedSystems/MapReduce.md)
+- [distributed systems introduction](CS/DistributedSystems/DistributedSystemsIntroduction.md)
 
 #### Lab 1. MapReduce
 
 > 실습 github: https://github.com/gunhaa/distributed_systems
 
+- [MapReduce paper](CS/DistributedSystems/MapReduce.md)
 - [lab 분석](CS/DistributedSystems/MapReduceAnalysis.md)
 - [lab 구현 계획](CS/DistributedSystems/MapReducePlan.md)
 

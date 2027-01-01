@@ -1,27 +1,72 @@
 # MapReduce
 
-> paper: https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf
+> 구글에서 대용량 데이터를 병렬처리 하기 위한 논문으로써, 수 천대의 컴퓨팅 자원을 낭비없이 쓰기위한 방법론
 
-> lab: https://pdos.csail.mit.edu/6.824/labs/lab-mr.html
+- introduction에서 이야기했던 대부분의 아이디어의 case에 적용해볼 수 있는 것이 mapReduce system이다
+- 2004년 구글이 직면했던 문제
+  - 웹 상의 모든 데이터 색인을 검색해 가장 중요한 페이지를 식별하기 위해 전체 웹의 링크 구조를 분석하기 위해 수 테라 바이트의 거대한 데이터에 대한 방세한 연산을 수행해야 했다
+    - 웹의 색인을 구축하는 것은 기본적으로 정렬과 같다
+    - 전체 데이터를 정렬하는 것은 비용이 많이 드는 작업이며 단일 컴퓨터에서는 몇 주나 몇달, 심지어 몇년이 걸릴수도 있다
+    - 그래서 구글은 거대한 데이터를 처리하는 방대한 연산을 수천 대의 컴퓨터에서 실행하여 빠르게 끝내기를 원했다
+    - 엔지니어들이 컴퓨팅 작업이 끝나기를 기다리지 않게 많은 컴퓨터를 구매하는 것이 구글에게는 가치있는 일이었다
+    - 한동안 그들은 엔지니어들에게 거대한 시스템에서 분산해서 실행해야 하는 코드를 짜게했다
+      - 그 때마다 엔지니어들은 일회성 소프트웨어를 작성하였으며 풀어야하는 문제를 여러 컴퓨터에 분산시키고 연산을 조직화 한 뒤 데이터를 다시 가져와야 했다
+        - 이 작업은 매번 엔지니어들의 자원을 낭비하는 일이었다
+      - 그래서 이들은 엔지니어들이 핵심 로직만 쉽게 작성할 수 있는 프레임워크를 필요로 했다
+        - 어플리케이션의 핵심만 작성하면 수천 대의 컴퓨터에서 실행할 수 있어야했다
+        - 작업을 어떻게 할지, 필요한 데이터 이동을 어떻게 시킬지, 피할 수 없는 장애에 어떻게 대처할지를 프레임워크가 해결해주어야 했다
+        - 분산 시스템의 비전문가여도 거대한 분산 컴퓨팅을 쉽게 작성하고 실행할 수 있는 프레임워크를 원했고 이 것이 mapReduce의 핵심이다
+        - 프로그래머나 애플리케이션 설계자는 분산 처리에 대해 전혀 몰라도 되는 단순한 `map()`/`reduce()` 함수만 작성하면 되기를 원했다
+- mapReduce의 한계는 `map()`은 독립적인 함수로 사용되어야하고, `map()`, `reduce()`가 아닌 형태의 연산은 불가능하다는 것이다
+  - 이후 강의에서 등장하는 최신 프레임워크는 병렬 처리 데이터 처리 파이프라인을 변경 가능하게 구현해 이 한계를 극복했다
+- worker만큼의 computing 자원을 얻는 것으로, 1000개의 worker를 통해 `map()`을 진행하면 1000개 분량의 처리량을 얻게된다
+- 2004년 당시 가장 큰 bottleneck은 network였다
+  - 10TB의 input이 있으면, 결국 10TB만큼의 network가 필요해 input을 가져오는데 많은 시간이 걸렸다
+  - 그 당시 내부 시스템의 경우 root switch에서의 network 대역폭은 약 10 megabit이였고, 이 병목을 피하기 위해 network를 사용하지 않기 위해 많은 노력을 했다(현재의 데이터센터는 더 빠르고, 루트 스위치도 여러 개 존재해 현재와 많이 다르다)
+    - 즉, mapReduce에서 network는 희소 자원이였다
+    - 이를 해결하기 위해 GFS server와 mapReduce worker를 같은 기계 세트에서 실행하였다
+      - 즉, 1000대의 컴퓨터를 사용해 같은 GFS worker를 구성하고 같은 머신으로 mapReduce worker로 사용했다
+      - map이 필요할 때, 필요한 input 파일을 가지고있는 GFS worker를 찾은 뒤 그곳에서 mapReduce를 실행했다
+    - 아키텍쳐에서도 map 출력 중 같은 key를 모아 reduce로 넘기는 shuffle 과정은 반드시 network가 필요하며, 가장 많은 비용이 드는 과정이다
+- 현재는 google에서 mapReduce가 주력으로 사용되지는 않으며, 네트워크가 개선됨에 따라 map worker가 local disk를 고집하는 것도 바뀌었다고 한다
 
-> git: https://github.com/gunhaa/map_reduce
+## MapReduce의 추상화
 
-- 6.824 distributed systems 강의의 lab1 map_reduce 실습
+- chunk된 파일(1,2 ..n)에 `map()`을 적용한다
+  - `map()`은 file을 input으로 가지며, 반환 값을 list이다
+    - 여기서 file은 전체 입력 데이터의 일부이며, 반환 값은 list<struct { k, v }> 형태이다
+- `map()`은 작업을 진행하며, 결과 값을 각 `reduce()` 원하는 형태로 분해한다
+  - `map()`을 실행하는 머신의 local disk에 emit한다
+- `reduce()`는 자신에게 해당되는 `map()`을 결과 값을 모아 하나로 합친다
+  - `reduce()`는 map이 실행된 곳에서 network를 통해 필요한 값 수집후 `reduce()`를 실행한다
+  - `reduce()`는 결과물을 파일에 기록한다(구글의 cluster file service인 GFS)
 
-## 핵심
+```pseudo
+wordCount 프로그램에서 map()/reduce()의 pseudo code
 
-- 구글에서 대용량 데이터를 병렬처리 하기 위한 논문으로써, 수 천대의 컴퓨팅 자원을 낭비없이 쓰기위한 방법론
-  - 특정 노드의 문제 발생시 해결, 노드 간의 네트워크 대역폭 문제, 머신 내부의 동시성/전체 네트워크의 동시성 모두를 다뤄야한다
+// k1: file name
+// v: file content
+Map(k1, v1)
+  // content를 word로 쪼갬
+  split v into word
+  for each word w
+    // emitM은 mapReduce 프레임워크에서 제공한다
+    emitM(w, "1")
 
-## Map, Reduce
+// k2: 
+// list(v): 
+Reduce(k2, v2)
+  // emitR은 mapReduce 프레임워크에서 제공한다
+  emitR(k2, len(v2))
+```
 
-- 대규모 분산 클러스터에서 복잡한 병렬 계산을 개발자가 직접 신경 쓰지 않고, 단순한 두 개의 함수(Map과 Reduce)만 구현하여 처리할 수 있도록 추상화한 것
-  - map: 입력 데이터를 받아서 (Key, Value) 형태의 중간 데이터로 변환
-    - e.g. 문서들을 읽어 단어별 카운트를 추출
-  - reduce: 동일한 키(Key)를 가진 데이터들을 모아서 공통된 연산을 수행하고 최종 결과를 도출
-    - e.g. 같은 단어끼리 모두 더해 최종 빈도수 계산
+## Glossary
 
-### 구현시 기대 동작
+- Job: 전체 mapReduce의 동작
+  - 즉, 여러개의 map task와 reduce task로 하나의 mapReduce job이 구성되어있다
+- task: `map()`/`reduce()` 한번의 동작
+
+### paper에서의 기대 동작
 
 ```plaintext
 1. 사용자 프로그램 내의 MapReduce 라이브러리가 먼저 입력 파일을 보통 조각당 16MB~64MB 크기의 M개 조각으로 분할한다. 그 다음 클러스터의 여러 머신에서 프로그램의 복사본을 다수 기동한다.

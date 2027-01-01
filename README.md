@@ -634,6 +634,8 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 
 > https://www.youtube.com/@6.824
 
+> 실습 github: https://github.com/gunhaa/distributed_systems<br>
+
 > 어플리케이션의 인프라에 대한 강의(storage*, communicate, computation)<br>
 > storage 위주로 진행된다(가장 직관적인 추상화이기 때문이며, 고성능 분산 스토리지 구현을 다룬다)<br>
 > communication은 consumer로써 진행된다<br>
@@ -643,12 +645,12 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 
 - [학습 목적](CS/DistributedSystems/Purpose.md)
 - [distributed systems introduction](CS/DistributedSystems/DistributedSystemsIntroduction.md)
+- [MapReduce](CS/DistributedSystems/MapReduce.md)
 
 #### Lab 1. MapReduce
 
-> 실습 github: https://github.com/gunhaa/distributed_systems
+> paper: https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf
 
-- [MapReduce paper](CS/DistributedSystems/MapReduce.md)
 - [lab 분석](CS/DistributedSystems/MapReduceAnalysis.md)
 - [lab 구현 계획](CS/DistributedSystems/MapReducePlan.md)
 

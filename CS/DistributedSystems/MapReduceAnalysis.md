@@ -1,5 +1,7 @@
 ## MapReduce lab 분석
 
+> lab: https://pdos.csail.mit.edu/6.824/labs/lab-mr.html
+
 - 스켈레톤 코드가 있고 구현에 대한 구구절절한 설명이 없어서 예외처리와 상세 정책은 구현자가 트레이드 오프를 생각해 구현해야한다
 - `mrsequencial.go`는 `/mrapps/wc.go`,`/src/mrapps/indexer.go` 등을 plugin(.so)로 사용해(map/reduce interface) 단일 프로세스로 MapReduce 프로그램을 실행한다
 - `mrcoordinator.go`는 `/mrapps/wc.go`,`/src/mrapps/indexer.go`등을 plugin(.so)로 사용해(map/reduce interface) 단일 프로세스로 MapReduce 프로그램을 실행한다

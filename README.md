@@ -646,6 +646,7 @@ Markdown으로 학습 내용을 정리하고 있습니다.
 - [학습 목적](CS/DistributedSystems/Purpose.md)
 - [distributed systems introduction](CS/DistributedSystems/DistributedSystemsIntroduction.md)
 - [MapReduce](CS/DistributedSystems/MapReduce.md)
+- [Go/RPC and Thread](CS/DistributedSystems/Go.md)
 
 #### Lab 1. MapReduce
 
